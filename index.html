@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estación Fitness - Tu gimnasio de confianza</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+             theme: {
+                 extend: {
+                     colors: {
+                         'ef-orange': '#FFA500',
+                        'ef-dark': '#121212',
+                        'ef-gray': '#2a2a2a',
+                        'ef-light': '#F5F5DC', // Blanco viejo
+                        'ef-light-text': '#333333', // Texto oscuro para el modo claro
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .bg-texture {
+                background-color: #121212;
+                background-image: 
+                    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+                    radial-gradient(circle at 75% 75%, rgba(255, 255, 255, 0.2) 1px, transparent 1px),
+                    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.1) 2px, transparent 2px);
+                background-size: 20px 20px, 20px 20px, 40px 40px;
+                background-position: 0 0, 0 0, 0 0;
+            }
+            .animate-fade-in {
+                animation: fadeIn 1s ease-in forwards;
+            }
+            @keyframes fadeIn {
+                0% { opacity: 0; transform: translateY(20px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="font-sans bg-white dark:bg-ef-dark text-black dark:text-white">
+     <!-- Header y Navegación -->
+     <header class="fixed w-full z-[999] top-0 bg-white dark:bg-ef-dark bg-opacity-90 shadow-lg transition-colors duration-300">
+         <div class="container mx-auto px-4 flex justify-between items-center h-20">
+             <div class="flex items-center">
+                 <div class="bg-black rounded p-1">
+                     <img src="images/logo_ef_sf.png" alt="Estación Fitness Logo" class="h-12">
+                 </div>
+             </div>
+             <nav class="hidden md:block">
+                 <ul class="flex space-x-6">
+                     <li><a href="#nosotros" class="text-black dark:text-white hover:text-ef-orange transition-colors">NOSOTROS</a></li>
+                     <li><a href="#clases" class="text-black dark:text-white hover:text-ef-orange transition-colors">CLASES</a></li>
+                     <li><a href="#horarios" class="text-black dark:text-white hover:text-ef-orange transition-colors">HORARIOS</a></li>
+                     <li><a href="#precios" class="text-black dark:text-white hover:text-ef-orange transition-colors">PRECIOS</a></li>
+                     <li><a href="#equipo" class="text-black dark:text-white hover:text-ef-orange transition-colors">EQUIPO</a></li>
+                     <li><a href="#donde-estamos" class="text-black dark:text-white hover:text-ef-orange transition-colors">DONDE ESTAMOS</a></li>
+                     <li><a href="#contacto" class="text-black dark:text-white hover:text-ef-orange transition-colors">CONTACTO</a></li>
+                 </ul>
+             </nav>
+              
+              <button id="theme-toggle" class="text-black dark:text-white focus:outline-none ml-4">
+                  <i class="fas fa-moon text-2xl" id="theme-icon"></i>
+              </button>
+
+              <button class="md:hidden text-black dark:text-white focus:outline-none" id="menu-toggle">
+                  <i class="fas fa-bars text-2xl"></i>
+              </button>
+         </div>
+        <!-- Menú móvil -->
+        <div class="md:hidden hidden bg-white dark:bg-ef-dark w-full fixed left-0 top-[80px] z-[998]" id="mobile-menu">
+            <ul class="flex flex-col items-center py-4">
+                <li class="py-2"><a href="#nosotros" class="text-black dark:text-white hover:text-ef-orange transition-colors">NOSOTROS</a></li>
+                <li class="py-2"><a href="#clases" class="text-black dark:text-white hover:text-ef-orange transition-colors">CLASES</a></li>
+                <li class="py-2"><a href="#horarios" class="text-black dark:text-white hover:text-ef-orange transition-colors">HORARIOS</a></li>
+                <li class="py-2"><a href="#precios" class="text-black dark:text-white hover:text-ef-orange transition-colors">PRECIOS</a></li>
+                <li class="py-2"><a href="#equipo" class="text-black dark:text-white hover:text-ef-orange transition-colors">EQUIPO</a></li>
+                <li class="py-2"><a href="#donde-estamos" class="text-black dark:text-white hover:text-ef-orange transition-colors">DONDE ESTAMOS</a></li>
+                <li class="py-2"><a href="#contacto" class="text-black dark:text-white hover:text-ef-orange transition-colors">CONTACTO</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="h-screen flex items-center relative overflow-hidden">
+        <video autoplay loop muted poster="images/header-1.jpg" class="absolute w-full h-full object-cover" id="hero-video">
+            <source src="video/presentacion.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-black bg-opacity-60"></div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <img src="images/logo_ef_sf.png" alt="Estación Fitness Logo" class="h-32 mx-auto mb-8">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 text-white">TRANSFORMA TU CUERPO<br>TRANSFORMA TU VIDA</h1>
+            <p class="text-xl md:text-2xl mb-8 text-white">Tu estación para un cambio físico y mental</p>
+            <a href="#contacto" class="bg-ef-orange hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors">
+                EMPIEZA HOY
+            </a>
+        </div>
+    </section>
+
+    <!-- Sección Nosotros -->
+    <section id="nosotros" class="py-20 transition-colors duration-300 lazy-load-animate opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                NOSOTROS
+            </h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="images/flyer_ef.jpg" alt="Sobre Estación Fitness" class="rounded-lg shadow-xl w-full">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4 text-ef-orange">Tu estación para el cambio</h3>
+                    <p class="mb-4">En Estación Fitness creemos que el ejercicio es más que una actividad física, es un estilo de vida que transforma cuerpos y mentes. Desde nuestra fundación, nos hemos dedicado a crear un espacio donde cada persona pueda alcanzar sus objetivos fitness sin importar su nivel de experiencia.</p>
+                    <p class="mb-4">Contamos con instalaciones modernas, equipos de última generación y un equipo de profesionales altamente capacitados que te guiarán en cada paso de tu transformación.</p>
+                    <p class="mb-6">Nuestro compromiso es brindarte un ambiente motivador, inclusivo y energético donde puedas desafiar tus límites y convertirte en tu mejor versión.</p>
+                    <div class="flex space-x-4">
+                        <div class="text-center">
+                            <span class="text-4xl font-bold text-ef-orange block">5+</span>
+                            <span class="text-sm">Años de experiencia</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-4xl font-bold text-ef-orange block">20+</span>
+                            <span class="text-sm">Clases semanales</span>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-4xl font-bold text-ef-orange block">500+</span>
+                            <span class="text-sm">Miembros satisfechos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Clases -->
+    <section id="clases" class="py-20 transition-colors duration-300 lazy-load-animate opacity-0">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                NUESTRAS CLASES
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Clase 1 - MUSCULACIÓN -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/work-8-8.jpg" alt="Musculación" class="w-full h-70 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-ef-orange">MUSCULACIÓN</h3>
+                        <p class="mb-4">Desarrolla tu fuerza y construye músculo con nuestros programas personalizados de entrenamiento con pesas.</p>
+                        <div class="flex justify-between items-center">
+                            <!--<span class="text-sm bg-ef-orange bg-opacity-20 text-ef-orange py-1 px-3 rounded-full">Flexible</span>-->
+                            <span class="text-sm">Todos los niveles</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Clase 2 - FUNCIONAL -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/work-3-3.jpg" alt="Entrenamiento funcional" class="w-full h-70 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-ef-orange">FUNCIONAL</h3>
+                        <p class="mb-4">Mejora tu fuerza, resistencia y movilidad con ejercicios que imitan los movimientos de la vida diaria.</p>
+                    <div class="flex justify-between items-center">
+                            <!--<span class="text-sm bg-ef-orange bg-opacity-20 text-ef-orange py-1 px-3 rounded-full">60 min</span>-->
+                            <span class="text-sm">Todos los niveles</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Clase 3 - ZUMBA -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/work-7-7.jpg" alt="Zumba" class="w-full h-70 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-ef-orange">ZUMBA</h3>
+                        <p class="mb-4">Diviértete mientras quemas calorías con esta clase de baile llena de energía y ritmos latinos.</p>
+                        <div class="flex justify-between items-center">
+                            <!--<span class="text-sm bg-ef-orange bg-opacity-20 text-ef-orange py-1 px-3 rounded-full">50 min</span>-->
+                            <span class="text-sm">Todos los niveles</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Clase 4 - GAP -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/work-6-6.jpg" alt="GAP" class="w-full h-70 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-ef-orange">GAP</h3>
+                        <p class="mb-4">Ejercicios específicos para fortalecer y tonificar glúteos, abdomen y piernas en una sesión de alta intensidad.</p>
+                        <div class="flex justify-between items-center">
+                            <!--<span class="text-sm bg-ef-orange bg-opacity-20 text-ef-orange py-1 px-3 rounded-full">45 min</span>-->
+                            <span class="text-sm">Todos los niveles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Horarios -->
+    <section id="horarios" class="py-20 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <!--<h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                HORARIOS
+            </h2>-->
+            <div class="flex justify-center">
+                <img src="images/horarios.jpg" alt="Horarios Estación Fitness" class="rounded-lg shadow-xl max-w-full max-h-screen">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Precios -->
+    <section id="precios" class="py-20 bg-white dark:bg-ef-dark transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <!--<h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                PRECIOS
+            </h2>-->   
+            <div class="flex justify-center">
+                <img src="images/precios.jpg" alt="Precios Estación Fitness" class="rounded-lg shadow-xl max-w-full max-h-screen">
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Equipo -->
+    <section id="equipo" class="py-20 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                NUESTRO EQUIPO
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Miembro 1 -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/team-1.jpg" alt="CLeonel Estefani" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-1">Leonel Estefani</h3>
+                        <p class="text-ef-orange mb-4">Personal Trainer Profesional</p>
+                        <p class="mb-4 text-sm">Especialista en entrenamiento funcional y Musculación.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Miembro 2 -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/team-2-2.jpg" alt="Laura Martínez" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-1">Capibara</h3>
+                        <p class="text-ef-orange mb-4">Entrenadora de Zumba y GAP</p>
+                        <p class="mb-4 text-sm">Certificada en Zumba y GAP.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Miembro 3 -->
+                <div class="bg-white dark:bg-ef-dark rounded-lg overflow-hidden shadow-lg transition-transform hover:scale-105">
+                    <img src="images/team-3-3.jpg" alt="Ezequiel Canosa" class="w-full h-80 object-cover">
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-bold mb-1">Ezequiel Canosa</h3>
+                        <p class="text-ef-orange mb-4">Coach de Musculación</p>
+                        <p class="mb-4 text-sm">Certificado en Musculación y fitness.</p>
+                        <div class="flex justify-center space-x-4">
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-black dark:text-white hover:text-ef-orange transition-colors">
+                                <i class="fab fa-linkedin text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Donde Estamos -->
+    <section id="donde-estamos" class="py-20 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                DONDE ESTAMOS
+            </h2>
+             <h3 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                Bolivar 1267, Gualeguaychú.
+             </h3>
+            <div class="flex flex-col md:flex-row items-center">
+                <!--<div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="images/donde_estamos.jpg" alt="Ubicación Estación Fitness" class="rounded-lg shadow-xl w-full">
+                </div>-->
+                <div class="w-full">
+                    <div class="w-full h-96 rounded-lg overflow-hidden shadow-xl">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1813.040815151936!2d-58.524621665837756!3d-33.01130827099567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95baa90fea01cc35%3A0x4aa8a5a4487915d!2sEstacion%20Fitness!5e1!3m2!1ses-419!2sar!4v1758383632150!5m2!1ses-419!2sar" style="width: 100%; height: 100%; border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="py-20 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 relative">
+                <span class="bg-ef-orange h-1 w-20 absolute -bottom-4 left-1/2 transform -translate-x-1/2"></span>
+                CONTACTO
+            </h2>
+            <div class="max-w-3xl mx-auto bg-white dark:bg-ef-dark p-8 rounded-lg shadow-xl">
+                <p class="text-center mb-8">¿Tienes alguna pregunta o quieres unirte a nuestra comunidad? Completa el formulario y nos pondremos en contacto contigo lo antes posible.</p>
+                <form id="contactForm" class="space-y-6" action="https://formsubmit.co/fabian.david.p@gmail.com" method="POST">
+                    <input type="hidden" name="_subject" value="Nuevo mensaje de Estación Fitness">
+                    <input type="hidden" name="_next" value="gracias.html">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="nombre" class="block mb-2 text-sm font-medium">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" class="w-full p-3 bg-black dark:bg-ef-gray border border-gray-700 rounded-lg focus:outline-none focus:border-ef-orange text-white" required>
+                        </div>
+                        <div>
+                            <label for="apellido" class="block mb-2 text-sm font-medium">Apellido</label>
+                            <input type="text" id="apellido" name="apellido" class="w-full p-3 bg-black dark:bg-ef-gray border border-gray-700 rounded-lg focus:outline-none focus:border-ef-orange text-white" required>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="email" class="block mb-2 text-sm font-medium">Email</label>
+                            <input type="email" id="email" name="email" class="w-full p-3 bg-black dark:bg-ef-gray border border-gray-700 rounded-lg focus:outline-none focus:border-ef-orange text-white" required>
+                        </div>
+                        <div>
+                            <label for="telefono" class="block mb-2 text-sm font-medium">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono" class="w-full p-3 bg-black dark:bg-ef-gray border border-gray-700 rounded-lg focus:outline-none focus:border-ef-orange text-white" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="interes" class="block mb-2 text-sm font-medium">Me interesa</label>
+                        <select id="interes" name="interes" class="w-full p-3 bg-black dark:bg-ef-gray border border-gray-700 rounded-lg focus:outline-none focus:border-ef-orange text-white">
+                            <option value="">Selecciona una opción</option>
+                            <option value="membresia">Membresía</option>
+                            <option value="clases">Clases específicas</option>
+                            <option value="entrenador">Entrenador personal</option>
+                            <option value="informacion">Información general</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mensaje" class="block mb-2 text-sm font-medium">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="4" class="w-full p-3 bg-black dark:bg-ef-gray border border-gray-700 rounded-lg focus:outline-none focus:border-ef-orange text-white"></textarea>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="terminos" type="checkbox" class="w-4 h-4 text-ef-orange bg-black dark:bg-ef-gray border-gray-700 rounded focus:ring-ef-orange" required>
+                        <label for="terminos" class="ml-2 text-sm">Acepto los términos y condiciones y la política de privacidad</label>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="bg-ef-orange hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors">
+                            ENVIAR MENSAJE
+                        </button>
+                    </div>
+                    <div id="form-message" class="text-center mt-4"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-ef-dark py-12 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-8 md:mb-0 text-center md:text-left">
+                    <div class="bg-black rounded p-1 inline-block">
+                        <img src="images/logo_ef_sf.png" alt="Estación Fitness Logo" class="h-16 mb-4 mx-auto md:mx-0">
+                    </div>
+                    <p class="max-w-xs text-sm text-gray-400 mx-auto md:mx-0">Tu estación para un cambio físico y mental. Transformamos cuerpos y vidas desde hace más de 5 años.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center md:text-left mx-auto">
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Enlaces rápidos</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#nosotros" class="hover:text-ef-orange transition-colors">Nosotros</a></li>
+                            <li><a href="#clases" class="hover:text-ef-orange transition-colors">Clases</a></li>
+                            <li><a href="#horarios" class="hover:text-ef-orange transition-colors">Horarios</a></li>
+                            <li><a href="#precios" class="hover:text-ef-orange transition-colors">Precios</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4">Información</h4>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-ef-orange transition-colors">Términos y condiciones</a></li>
+                            <li><a href="#" class="hover:text-ef-orange transition-colors">Política de privacidad</a></li>
+                            <li><a href="#" class="hover:text-ef-orange transition-colors">FAQ</a></li>
+                            <li><a href="#contacto" class="hover:text-ef-orange transition-colors">Contacto</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-4 text-center md:text-left">Síguenos</h4>
+                        <div class="flex justify-center md:justify-start space-x-4">
+                            <a href="https://www.facebook.com/profile.php?id=100049269257176" target="_blank" class="text-gray-400 hover:text-ef-orange transition-colors">
+                                <i class="fab fa-facebook-f text-xl"></i>
+                            </a>
+                            <a href="https://www.instagram.com/estacionfitnessgchu" target="_blank" class="text-gray-400 hover:text-ef-orange transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="https://wa.me/5434465297780" target="_blank" class="text-gray-400 hover:text-ef-orange transition-colors">
+                                <i class="fab fa-whatsapp text-xl"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2025 Estación Fitness. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+
+    <script>
+        // Script para el menú móvil
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(item => {
+            item.addEventListener('click', function() {
+                document.getElementById('mobile-menu').classList.add('hidden');
+            });
+        });
+
+        // Script para scroll suave para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    
+        // Formulario de contacto
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Prevenir el envío por defecto del formulario
+        
+            const form = e.target;
+            const formData = new FormData(form);
+        
+            fetch(form.action, {
+                method: form.method,
+                body: formData,
+                headers: {
+                    'Accept': 'application/json'
+                }
+            })
+            .then(response => {
+                if (response.ok) {
+                    document.getElementById('form-message').innerHTML = '<p class="text-green-500">¡Gracias por contactarnos! Te responderemos a la brevedad.</p>';
+                    form.reset();
+                } else {
+                    response.json().then(data => {
+                        if (Object.hasOwnProperty.call(data, 'errors')) {
+                            document.getElementById('form-message').innerHTML = '<p class="text-red-500">' + data["errors"].map(error => error["message"]).join(", ") + '</p>';
+                        } else {
+                            document.getElementById('form-message').innerHTML = '<p class="text-red-500">¡Oops! Hubo un problema al enviar tu mensaje.</p>';
+                        }
+                    })
+                }
+            })
+            .catch(error => {
+                document.getElementById('form-message').innerHTML = '<p class="text-red-500">¡Oops! Hubo un problema al enviar tu mensaje.</p>';
+            });
+        });
+    
+        // Cambiar estilo de la navegación al hacer scroll
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-lg');
+            } else {
+                header.classList.remove('shadow-lg');
+            }
+        });
+    
+         // Nuevo efecto lazyload para elementos al hacer scroll
+         document.addEventListener('DOMContentLoaded', function() {
+             const lazyLoadElements = document.querySelectorAll('.lazy-load-animate');
+
+             const observer = new IntersectionObserver((entries, observer) => {
+                 entries.forEach(entry => {
+                     if (entry.isIntersecting) {
+                         entry.target.classList.add('animate-fade-in'); // Asume una clase de animación CSS
+                         observer.unobserve(entry.target);
+                     }
+                 });
+             }, {
+                 root: null,
+                 rootMargin: '0px',
+                 threshold: 0.1
+             });
+
+             lazyLoadElements.forEach(element => {
+                 observer.observe(element);
+             });
+         });
+
+
+         // Theme toggle
+         const themeToggle = document.getElementById('theme-toggle');
+         const themeIcon = document.getElementById('theme-icon');
+         const html = document.documentElement;
+
+         // Check for saved theme preference or default to light mode
+         const currentTheme = localStorage.getItem('theme') || 'light';
+         if (currentTheme === 'dark') {
+             html.classList.add('dark');
+             themeIcon.classList.remove('fa-moon');
+             themeIcon.classList.add('fa-sun');
+         }
+
+         themeToggle.addEventListener('click', () => {
+             html.classList.toggle('dark');
+             let theme = 'light';
+             if (html.classList.contains('dark')) {
+                 theme = 'dark';
+                 themeIcon.classList.remove('fa-moon');
+                 themeIcon.classList.add('fa-sun');
+             } else {
+                 themeIcon.classList.remove('fa-sun');
+                 themeIcon.classList.add('fa-moon');
+             }
+             localStorage.setItem('theme', theme);
+         });
+
+    </script>
+       
+        </body>
+</html>

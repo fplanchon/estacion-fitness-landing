@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gracias - Estación Fitness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ef-orange': '#FFA500',
+                        'ef-dark': '#121212',
+                        'ef-gray': '#2a2a2a',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="text-white font-sans" style="background-color: #121212;">
+    <div class="min-h-screen flex items-center justify-center">
+        <div class="max-w-lg mx-auto text-center p-8">
+            <img src="images/logo_ef_sf.png" alt="Estación Fitness Logo" class="h-24 mx-auto mb-8">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 text-ef-orange">¡GRACIAS POR TU MENSAJE!</h1>
+            <p class="text-xl md:text-2xl mb-8 text-ef-orange">Nos pondremos en contacto contigo a la brevedad.</p>
+            <div class="animate-bounce mb-8">
+                <i class="fas fa-check-circle text-ef-red text-6xl"></i>
+            </div>
+            <a href="index.html" class="bg-ef-orange hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-full text-lg transition-colors">
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+</body>
+</html>
